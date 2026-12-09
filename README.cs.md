@@ -34,8 +34,9 @@ přihlaste se e-mailem a heslem z aplikace Eureka.
 
 - Robot na příkaz „najít robota“ (pípnutí) neodpovídá, takže Home Assistant ho
   nemůže potvrdit; robot přesto pípne.
-- Ověřen je jen model E10s. Jiné modely mohou fungovat, pokud sdílí protokol,
-  ale jejich kód modelu je nutné přidat do `SUPPORTED_SN8`.
+- Ověřen je jen model E10s. Podpora E20 Plus (`750Y000G`) je experimentální,
+  napište nám prosím, co funguje a co ne. Jiné modely mohou fungovat, pokud
+  sdílí protokol, ale jejich kód modelu je nutné přidat do `SUPPORTED_SN8`.
 - Funguje jen přes cloud: potřebuje internet a účet Eureka.
 
 Není spojeno s Eureka ani Midea. Licence MIT.

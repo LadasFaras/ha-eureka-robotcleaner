@@ -42,7 +42,10 @@ DEFAULT_SN8 = "610VR510"
 # and North America, and the NER E10s (app plugin T0xB8_9A0VR870.zip), all on
 # protocol version 0. Untested on E10s beyond matching sn8/protocol; report
 # issues if commands behave oddly.
-SUPPORTED_SN8 = ("610VR510", "620VR520", "9A0VR870")
+# E20 Plus (750Y000G) is experimental: homebridge-eureka-e20 drives it through
+# the same cloud with matching start/query frames, but this integration has not
+# been tried on one. That plugin only uses suction levels 1-4.
+SUPPORTED_SN8 = ("610VR510", "620VR520", "9A0VR870", "750Y000G")
 SUPPORTED_PROTO_VERSIONS = (0,)
 
 # Work modes reported in the work-state reply (byte 16)
