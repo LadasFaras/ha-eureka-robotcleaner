@@ -42,11 +42,12 @@ class PowerBotDndTime(PowerBotEntity, TimeEntity):
         self._attr_translation_key = key
 
     @property
-    def native_value(self) -> time:
+    def native_value(self) -> time | None:
         return getattr(self.coordinator, self._key)
 
     async def async_set_value(self, value: time) -> None:
-        if self.coordinator.dnd_enabled:
+        # Unknown (None) goes to async_set_dnd too, which refuses to guess
+        if self.coordinator.dnd_enabled is not False:
             await self.coordinator.async_set_dnd(**{self._key.removeprefix("dnd_"): value})
         else:
             setattr(self.coordinator, self._key, value)

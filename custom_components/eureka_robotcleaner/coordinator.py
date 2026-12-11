@@ -71,8 +71,8 @@ class PowerBotDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.carpet_mode: bool | None = None
         self.volume: int | None = None
         self.dnd_enabled: bool | None = None
-        self.dnd_start = time(22, 0)
-        self.dnd_end = time(8, 0)
+        self.dnd_start: time | None = None
+        self.dnd_end: time | None = None
         self.voice: int | None = None
         # Voice packs for this model: voice index -> name
         self.voices: dict[int, str] = {}
@@ -325,12 +325,16 @@ class PowerBotDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         enabled = self.dnd_enabled if enabled is None else enabled
         start = start or self.dnd_start
         end = end or self.dnd_end
+        if enabled is None or start is None or end is None:
+            raise HomeAssistantError(
+                "The current do-not-disturb setting is not known yet; try again in a few minutes."
+            )
         await self.async_send(
             protocol.do_not_disturb(
-                bool(enabled), (start.hour, start.minute), (end.hour, end.minute)
+                enabled, (start.hour, start.minute), (end.hour, end.minute)
             )
         )
-        self.dnd_enabled, self.dnd_start, self.dnd_end = bool(enabled), start, end
+        self.dnd_enabled, self.dnd_start, self.dnd_end = enabled, start, end
 
     async def async_set_schedule(self, task_id: int, enabled: bool) -> None:
         """Turn a schedule stored on the robot on or off."""
