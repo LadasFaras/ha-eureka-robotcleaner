@@ -1,5 +1,5 @@
 # Eureka Robot Cleaner pro Home Assistant (neoficiální)
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
 [![Validate](https://github.com/LadasFaras/ha-eureka-robotcleaner/actions/workflows/validate.yml/badge.svg)](https://github.com/LadasFaras/ha-eureka-robotcleaner/actions/workflows/validate.yml)
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=LadasFaras&repository=ha-eureka-robotcleaner&category=integration)
 
@@ -22,8 +22,7 @@ komunikuje přímo s cloudem výrobce.
 ## Instalace
 
 **HACS:** otevřete HACS, vyhledejte **Eureka Robot Cleaner**, stáhněte a
-restartujte Home Assistant. (Dokud se nezobrazí ve výchozím katalogu, přidejte
-tento repozitář jako vlastní repozitář s kategorií *Integration*.)
+restartujte Home Assistant.
 
 **Ručně:** zkopírujte `custom_components/eureka_robotcleaner/` do `config/custom_components/`.
 
