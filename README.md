@@ -34,7 +34,7 @@ and sign in with your Eureka app e-mail and password.
 
 - The robot does not answer the "locate" (beep) command, so Home Assistant
   cannot confirm it; the robot still beeps.
-- Only the E10s is verified. Other Eureka models may work if they share the
+- Only the E10s and the E20 Evo Plus (basic controls) are verified. Other Eureka models may work if they share the
   protocol, but their model code must be added to `SUPPORTED_SN8`.
 - Cloud-only: needs internet and your Eureka account.
 
